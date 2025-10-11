@@ -165,7 +165,7 @@ The executable will be in the `dist` directory.
 
 ## License
 
-This project is licensed under the GPLv3 License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the GPLv3 License - see the **LICENSE** for details.
 
 ## Contributing
 
@@ -182,7 +182,4 @@ If you find this project useful, consider supporting its development:
 - **PayPal**: [https://paypal.me/3dmega](https://paypal.me/3dmega)
 - **Monero**: `47Jc6MC47WJVFhiQFYwHyBNQP5BEsjUPG6tc8R37FwcTY8K5Y3LvFzveSXoGiaDQSxDrnCUBJ5WBj6Fgmsfix8VPD4w3gXF`
 
----
-
-© 2025 Nsfr750 - All rights reserved
 
