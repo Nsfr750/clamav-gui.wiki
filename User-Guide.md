@@ -1,5 +1,5 @@
-Welcome to ClamAV GUI! 
-This comprehensive guide will help you get started with using the application to scan your system for malware, manage quarantined files, and keep your Windows/Linux system secure.
+Welcome to ClamAV GUI!
+This comprehensive guide will help you get started with using the application to scan your system for malware, manage quarantined files, and keep your Windows system secure.
 
 ## Table of Contents
 
@@ -18,6 +18,8 @@ This comprehensive guide will help you get started with using the application to
 ### Prerequisites
 
 - **Windows 10/11** (64-bit)
+- **Linux** (64-bit)
+- **macOS** (64-bit)
 - **Python 3.10+** (if running from source)
 - **ClamAV Antivirus** (recommended for full functionality)
 
@@ -26,23 +28,27 @@ This comprehensive guide will help you get started with using the application to
 #### Method 1: From Source (Recommended)
 
 1. **Clone the repository**:
+
    ```bash
    git clone https://github.com/Nsfr750/clamav-gui.git
    cd clamav-gui
    ```
 
 2. **Create virtual environment**:
+
    ```bash
    python -m venv venv
    venv\Scripts\activate
    ```
 
 3. **Install dependencies**:
+
    ```bash
    pip install -r requirements.txt
    ```
 
 4. **Run the application**:
+
    ```bash
    python -m clamav_gui
    ```
@@ -57,16 +63,25 @@ When you launch ClamAV GUI, you'll see the main window with a tabbed interface:
 
 ### Tabs Overview
 
-- **Scan**: File and directory scanning interface
+- **Home**: Welcome screen with quick access to common functions
+- **Scan**: File and directory scanning interface with advanced options
+- **Email Scan**: Dedicated interface for scanning email files (.eml, .msg)
+- **Batch Analysis**: Advanced batch scanning with multiple file processing
 - **Update**: Virus database update management
 - **Settings**: Application configuration and preferences
-- **Quarantine**: Manage quarantined files
-- **Config Editor**: Advanced configuration editing
+- **Quarantine**: Manage quarantined files and restoration
+- **Config Editor**: Advanced configuration file editing
+- **Status**: System status monitoring and diagnostics
 
 ### Menu Bar
 
 - **File > Exit**: Close the application
 - **Tools > Check for Updates**: Check for application updates
+- **Advanced Functions > Smart Scanning**: Use hash databases for efficient file scanning
+- **Advanced Functions > ML Threat Detection**: AI-powered threat detection and analysis
+- **Advanced Functions > Email Scanning**: Scan email files and attachments for threats
+- **Advanced Functions > Batch Analysis**: Scan multiple files and directories simultaneously
+- **Advanced Functions > Network Scanning**: Scan network shares and remote locations
 - **Help > Documentation**: Open this user guide
 - **Help > About**: Show version and system information
 - **Language**: Switch between supported languages (English, Italian)
@@ -132,6 +147,7 @@ If automatic updates fail:
 1. **Check internet connection**
 2. **Verify ClamAV installation**
 3. **Try updating from command line**:
+
    ```bash
    freshclam
    ```
@@ -176,6 +192,7 @@ Optimize scan performance:
 #### Application Won't Start
 
 **Solution**:
+
 - Check if all dependencies are installed: `pip install -r requirements.txt`
 - Verify Python version: `python --version` (should be 3.10+)
 - Check for conflicting antivirus software
@@ -183,6 +200,7 @@ Optimize scan performance:
 #### ClamAV Not Found
 
 **Solution**:
+
 1. Install ClamAV from official sources
 2. Add ClamAV to system PATH
 3. Configure paths in Settings tab
@@ -191,6 +209,7 @@ Optimize scan performance:
 #### Scan Hangs or Freezes
 
 **Solution**:
+
 1. Check for large files that might be causing timeouts
 2. Reduce max file size in settings
 3. Try scanning smaller directories first
@@ -199,6 +218,7 @@ Optimize scan performance:
 #### GUI Display Issues
 
 **Solution**:
+
 1. Update PySide6: `pip install --upgrade PySide6`
 2. Check display resolution settings
 3. Try running with different Qt backend
@@ -206,24 +226,29 @@ Optimize scan performance:
 ### Getting Help
 
 #### Documentation
+
 - This user guide in the `docs/` folder
 - Online documentation on GitHub
 
 #### Community Support
+
 - **GitHub Issues**: [Bug Reports & Feature Requests](https://github.com/Nsfr750/clamav-gui/issues)
 - **GitHub Discussions**: [General Questions](https://github.com/Nsfr750/clamav-gui/discussions)
 
 #### Direct Support
+
 - **Email**: [Nsfr750](mailto:nsfr750@yandex.com)
 - **Response Time**: Within 48 hours
 
 ### Logs and Debugging
 
 Application logs are stored in:
+
 - **Windows**: `%APPDATA%\ClamAV GUI\logs\`
 - **Runtime logs**: Check the console output when running from source
 
 For detailed debugging:
+
 ```bash
 # Run with debug logging
 python -c "import logging; logging.basicConfig(level=logging.DEBUG); import clamav_gui"
@@ -238,6 +263,7 @@ Yes, ClamAV GUI is open source software licensed under GPLv3. It performs all sc
 ### Does it work without ClamAV installed?
 
 Basic functionality requires ClamAV. You can install ClamAV from:
+
 - Official ClamAV website
 - Windows package managers
 - Pre-configured paths in Settings
@@ -295,6 +321,7 @@ python -m clamav_gui --version
 ### Configuration Files
 
 Advanced users can edit configuration files directly:
+
 - **Settings**: Stored in `%APPDATA%\ClamAV GUI\settings.json`
 - **Logs**: Available in `%APPDATA%\ClamAV GUI\logs\`
 
@@ -329,135 +356,12 @@ If ClamAV GUI helps keep your system secure, consider supporting the development
 
 ---
 
-*This user guide was last updated for ClamAV GUI version 1.1.0. For the latest version, visit the [GitHub repository](https://github.com/Nsfr750/clamav-gui).*
-
+*This user guide was last updated for ClamAV GUI version 1.2.0. For the latest version, visit the [GitHub repository](https://github.com/Nsfr750/clamav-gui).*
 
 ### Quick Reference
 
-**Application**: ClamAV GUI v1.1.0
+**Application**: ClamAV GUI v1.2.0
 **License**: GPLv3
 **Platform**: Windows 10/11
 **Support**: [GitHub Issues](https://github.com/Nsfr750/clamav-gui/issues)
 **Documentation**: [GitHub Pages](https://github.com/Nsfr750/clamav-gui/wiki)
-
-Thank you for using ClamAV GUI! Stay secure! 🛡️
-
-- **Quick Scan**: Scans common system directories
-- **Full Scan**: Scans the entire system
-- **Custom Scan**: Allows you to select specific files or directories
-- **Update**: Updates the virus definitions
-- **Quarantine**: Manages quarantined files
-- **Settings**: Configure application preferences
-
-## Scanning Files and Directories
-
-### Quick Scan
-
-1. Click on the "Quick Scan" button
-2. The scan will start automatically
-3. View the results in the scan results window
-
-### Custom Scan
-
-1. Click on "Custom Scan"
-2. Select the files or directories you want to scan
-3. Click "Start Scan"
-4. Review the scan results
-
-## Scheduled Scans
-
-### Creating a Scheduled Scan
-
-1. Go to "Settings" > "Scheduled Scans"
-2. Click "Add New Schedule"
-3. Configure the scan:
-   - Select scan type (Quick/Full/Custom)
-   - Set the frequency (Daily/Weekly/Monthly)
-   - Choose the time
-   - Enable/Disable email notifications
-4. Click "Save"
-
-## Quarantine Management
-
-### Viewing Quarantined Items
-
-1. Click on the "Quarantine" button
-2. View the list of quarantined files
-3. Select a file to see details and available actions
-
-### Restoring Files
-
-1. Select the file(s) you want to restore
-2. Click "Restore"
-3. Choose the restore location
-4. Click "Confirm"
-
-## Updating Virus Definitions
-
-### Manual Update
-
-1. Click on the "Update" button
-2. Wait for the update to complete
-
-### Automatic Updates
-
-1. Go to "Settings" > "Updates"
-2. Enable automatic updates
-3. Set the update frequency
-
-## Settings
-
-### General Settings
-
-- Theme selection
-- Language preferences
-- Start with system startup
-
-### Scan Settings
-
-- Scan behavior
-- File size limits
-- File type exclusions
-
-### Notifications
-
-- Enable/disable notifications
-- Configure email notifications
-- Sound alerts
-
-## Troubleshooting
-
-### Common Issues
-
-- **Virus definitions won't update**: Check your internet connection and ensure ClamAV service is running
-- **Scan is slow**: Try excluding large files or directories
-- **Application crashes**: Check the log file at `~/.clamav-gui/logs/clamav-gui.log`
-
-### Viewing Logs
-
-Logs are stored in `~/.clamav-gui/logs` directory:
-
-- `clamav-gui.log`: Application logs
-- `clamscan.log`: Scan logs
-
-## Frequently Asked Questions
-
-### Is ClamAV GUI free to use?
-
-Yes, ClamAV GUI is open-source software released under the GPLv3 license.
-
-### How often should I update the virus definitions?
-
-It's recommended to update the virus definitions at least once a day for optimal protection.
-
-### Can I schedule multiple scans?
-
-Yes, you can create multiple scheduled scans with different configurations.
-
-### How do I report a bug?
-
-Please open an issue on our [GitHub repository](https://github.com/Nsfr750/clamav-gui/issues) with detailed information about the bug.
-
-## Support
-
-For additional help, please visit our [GitHub repository](https://github.com/Nsfr750/clamav-gui)
