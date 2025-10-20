@@ -3,7 +3,7 @@
 ![GUI](https://img.shields.io/badge/GUI-PyQt6.6-blue)
 ![License](https://img.shields.io/badge/License-GPLv3-blue)
 
-![ss](https://github.com/Nsfr750/clamav-gui/clamav_gui/ui/img/ss.png)
+![ss](clamav-gui/clamav_gui/ui/img/ss.png)
 
 A modern PySide6-based graphical user interface for ClamAV Antivirus on Windows.
 
